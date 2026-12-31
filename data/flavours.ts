@@ -1,4 +1,4 @@
-export type Tone = "butter" | "caramel" | "cocoa" | "cream";
+export type Tone = "butter" | "caramel" | "navy" | "cream";
 
 export type Flavour = {
   id: string;
@@ -39,10 +39,10 @@ export const flavours: Flavour[] = [
     id: "double-chocolate",
     name: "Double Chocolate",
     description:
-      "Cocoa dough, molten chunks, sea salt. Best eaten within the hour, or warmed for ten seconds.",
+      "Dark cocoa dough, molten chunks, sea salt. Best eaten within the hour, or warmed for ten seconds.",
     tags: ["Rich"],
     price: 4.5,
-    tone: "cocoa",
+    tone: "navy",
     featured: true,
   },
   {

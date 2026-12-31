@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Wordmark } from "./Wordmark";
+import Image from "next/image";
 
 const links = [
   { href: "/menu", label: "Menu" },
@@ -27,14 +27,21 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-10">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-10">
         <Link
           href="/"
-          className="text-2xl"
+          className="shrink-0"
           aria-label="Buttermelts, home"
           onClick={() => setOpen(false)}
         >
-          <Wordmark />
+          <Image
+            src="/images/logo.png"
+            alt=""
+            width={64}
+            height={64}
+            priority
+            className="size-14 md:size-16"
+          />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
@@ -68,7 +75,7 @@ export function Nav() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="fixed inset-x-0 top-16 bottom-0 flex flex-col bg-paper px-5 pt-10 md:hidden"
+          className="fixed inset-x-0 top-20 bottom-0 flex flex-col bg-paper px-5 pt-10 md:hidden"
         >
           {[...links, { href: "/order", label: "Order" }].map((l) => (
             <Link

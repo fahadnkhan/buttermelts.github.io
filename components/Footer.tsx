@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { Wordmark } from "./Wordmark";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -8,9 +8,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 pt-20 pb-10 md:px-10">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="display text-[clamp(3rem,9vw,8rem)]">
-              <Wordmark />
-            </p>
+            <Image
+              src="/images/logo.png"
+              alt="Buttermelts: made to melt your heart"
+              width={200}
+              height={200}
+              className="size-40 md:size-48"
+            />
             <p className="mt-6 max-w-sm text-paper/70">{site.tagline}.</p>
           </div>
 

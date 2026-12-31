@@ -25,10 +25,11 @@ export const metadata: Metadata = {
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
     locale: "en_CA",
+    images: [{ url: "/images/logo.png", width: 640, height: 640, alt: "Buttermelts: made to melt your heart" }],
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f8f3e9" };
+export const viewport: Viewport = { themeColor: "#fef8e4" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -28,6 +28,8 @@ const jsonLd = {
   url: site.url,
   description: site.description,
   servesCuisine: "Cookies",
+  logo: `${site.url}/images/logo.png`,
+  image: `${site.url}/images/logo.png`,
   sameAs: [site.instagram.url],
 };
 

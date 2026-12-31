@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f8f3e9;
-  --ink: #2a1810;
-  --butter: #f1c84b;
-  --caramel: #a8622a;
-  --crumb: #ece2cf;
-  --muted: #6b5546;
-  --line: rgb(42 24 16 / 0.16);
+  --paper: #fef8e4;
+  --ink: #15365f;
+  --butter: #f5cc55;
+  --accent: #2b5a96;
+  --crumb: #fdf0c3;
+  --muted: #4a5d7a;
+  --line: rgb(21 54 95 / 0.18);
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-butter: var(--butter);
-  --color-caramel: var(--caramel);
+  --color-accent: var(--accent);
   --color-crumb: var(--crumb);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -84,7 +84,7 @@ body {
   color: var(--paper);
 }
 .btn-primary:hover {
-  background: var(--caramel);
+  background: var(--accent);
 }
 .btn-butter {
   background: var(--butter);
@@ -113,13 +113,13 @@ body {
   padding: 0.7rem 0;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgb(42 24 16 / 0.35);
+  border-bottom: 1px solid rgb(21 54 95 / 0.4);
   border-radius: 0;
   font-size: 1.125rem;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 .field::placeholder {
-  color: rgb(42 24 16 / 0.4);
+  color: rgb(21 54 95 / 0.45);
 }
 .field:focus {
   outline: none;

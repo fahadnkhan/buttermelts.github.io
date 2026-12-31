@@ -4,19 +4,19 @@ import type { Tone } from "@/data/flavours";
 const tones: Record<Tone, { bg: string; fg: string }> = {
   butter: {
     bg: "radial-gradient(120% 90% at 18% 8%, #f7dd8a 0%, #eebf45 55%, #e0a92a 100%)",
-    fg: "#2a1810",
+    fg: "#15365f",
   },
   caramel: {
     bg: "radial-gradient(120% 90% at 18% 8%, #d79a5c 0%, #b8722f 55%, #935522 100%)",
-    fg: "#fbf3e4",
+    fg: "#fdf0c3",
   },
-  cocoa: {
-    bg: "radial-gradient(120% 90% at 18% 8%, #6b4634 0%, #45291b 55%, #2a1810 100%)",
-    fg: "#f4e9d6",
+  navy: {
+    bg: "radial-gradient(120% 90% at 18% 8%, #2f5c98 0%, #15365f 55%, #0e2646 100%)",
+    fg: "#fdf0c3",
   },
   cream: {
-    bg: "radial-gradient(120% 90% at 18% 8%, #f6edd9 0%, #e6d8bd 55%, #d6c4a2 100%)",
-    fg: "#2a1810",
+    bg: "radial-gradient(120% 90% at 18% 8%, #fff7d9 0%, #fdf0c3 55%, #f0dca0 100%)",
+    fg: "#15365f",
   },
 };
 

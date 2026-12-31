@@ -68,7 +68,7 @@ export default function Home() {
 
         <Photo
           alt="A tray of freshly baked brown butter chocolate chunk cookies"
-          tone="caramel"
+          tone="navy"
           label="hero, this week's bake"
           priority
           sizes="(min-width: 1280px) 1200px, 100vw"

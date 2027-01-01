@@ -51,8 +51,8 @@ export default function Home() {
               that <em className="text-butter italic">melt.</em>
             </h1>
             <p className="mt-6 max-w-sm text-lg">
-              Real butter, brown sugar and a pinch of flaky salt. One bite and
-              they&rsquo;re gone.
+              Made with lots of real butter, a whole lot of love, and always
+              baked fresh. One bite and they&rsquo;re gone.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#box" className="btn btn-butter">Build your box</a>

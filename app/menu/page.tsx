@@ -16,14 +16,11 @@ export default function MenuPage() {
   return (
     <section className="mx-auto max-w-7xl px-5 pt-14 md:px-10 md:pt-24">
       <p className="label text-muted">Menu</p>
-      <h1 className="display mt-4 text-[clamp(3.5rem,11vw,10rem)]">
-        What&rsquo;s baking
-      </h1>
-      <p
-        className={`${logoFont.className} mt-6 text-[clamp(3rem,7vw,5.5rem)] leading-none`}
+      <h1
+        className={`${logoFont.className} mt-4 text-[clamp(3rem,7vw,5.5rem)] leading-none`}
       >
         Buttermelts
-      </p>
+      </h1>
       <p className="mt-3 text-xl md:text-2xl">
         Melt in your mouth butter cookies
       </p>

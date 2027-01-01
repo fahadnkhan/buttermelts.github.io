@@ -37,10 +37,10 @@ export const flavours: Flavour[] = [
     featured: true,
   },
   {
-    id: "double-chocolate",
-    name: "Double Chocolate",
+    id: "chocolate-dipped-buttermelts",
+    name: "Chocolate Dipped Buttermelts",
     description:
-      "Dark cocoa dough, molten chunks, sea salt. Best eaten within the hour, or warmed for ten seconds.",
+      "Our original Buttermelts dipped in smooth and decadent Belgian chocolate.",
     tags: ["Rich"],
     price: 4.5,
     tone: "navy",

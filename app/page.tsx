@@ -106,7 +106,6 @@ export default function Home() {
             batches, only once you&rsquo;ve ordered, so your box never sits on a
             shelf.
           </p>
-          <p className="mt-5 font-display text-2xl italic">Mariam</p>
         </div>
       </section>
 

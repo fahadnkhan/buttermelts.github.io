@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-14 md:px-10 md:pt-24">
+    <section className="mx-auto max-w-7xl px-5 pt-14 pb-32 md:px-10 md:pt-24">
       <p className="label text-muted">Menu</p>
       <h1
         className={`${logoFont.className} mt-4 text-[clamp(3rem,7vw,5.5rem)] leading-none`}

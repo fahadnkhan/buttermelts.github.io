@@ -2,12 +2,14 @@
 
 :root {
   --paper: #fef8e4;
-  --ink: #15365f;
-  --butter: #f5cc55;
-  --accent: #2b5a96;
+  --ink: #1b2e5e;
+  --butter: #f7de8e;
+  --accent: #1f4e9b;
   --crumb: #fdf0c3;
-  --muted: #4a5d7a;
-  --line: rgb(21 54 95 / 0.18);
+  --muted: #4a5d84;
+  --line: rgb(27 46 94 / 0.18);
+  --sky: #bdd3f2;
+  --peach: #e8c9ae;
 }
 
 @theme inline {
@@ -18,8 +20,10 @@
   --color-crumb: var(--crumb);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --color-sky: var(--sky);
+  --color-peach: var(--peach);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
 }
 
 html {
@@ -51,8 +55,8 @@ body {
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
@@ -92,6 +96,13 @@ body {
 }
 .btn-butter:hover {
   background: var(--paper);
+}
+.btn-outline {
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+.btn-outline:hover {
+  background: var(--paper);
+  color: var(--ink);
 }
 .btn-ghost {
   box-shadow: inset 0 0 0 1px var(--ink);

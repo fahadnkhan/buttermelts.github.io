@@ -193,7 +193,7 @@ export async function submitOrder(
       to: order.email,
       replyTo: to,
       subject: "We got your Buttermelts order enquiry",
-      text: `Hi ${order.name},\n\nThanks for your enquiry. We will confirm availability and total by email shortly.\n\n${lines.join("\n")}\nDate needed: ${order.date}\n\n- Buttermelts`,
+      text: `Hi ${order.name},\n\nThanks for your enquiry. We will confirm availability by email shortly.\n\n${lines.join("\n")}\nDate needed: ${order.date}\n\n- Buttermelts`,
     })
     .catch((e) => console.error("Auto-reply failed", e));
 

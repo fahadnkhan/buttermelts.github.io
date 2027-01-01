@@ -47,7 +47,6 @@ function Stepper({ flavour, initialQty }: { flavour: Flavour; initialQty: number
     <li className="rule flex items-center justify-between gap-4 py-4">
       <label htmlFor={id} className="flex-1">
         <span className="display block text-xl md:text-2xl">{flavour.name}</span>
-        <span className="text-sm text-muted">${flavour.price.toFixed(2)} each</span>
       </label>
       <div className="flex items-center gap-1">
         <button
@@ -93,7 +92,7 @@ export function OrderForm({ flavours }: { flavours: Flavour[] }) {
       <div role="status" className="bg-butter p-8 md:p-12">
         <h2 className="display text-4xl md:text-5xl">Thank you.</h2>
         <p className="mt-4 max-w-md text-lg">
-          Your enquiry is in. We will confirm availability and your total by
+          Your enquiry is in. We will confirm availability by
           email, usually within a day.
         </p>
       </div>

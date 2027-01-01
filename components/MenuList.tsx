@@ -16,7 +16,7 @@ export function MenuList({ items }: { items: Flavour[] }) {
           <li
             key={f.id}
             onMouseEnter={() => setActive(i)}
-            className="rule group grid grid-cols-[2.5rem_1fr_auto] gap-x-4 gap-y-3 py-8 md:grid-cols-[3.5rem_1fr_auto]"
+            className="rule group grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 py-8 md:grid-cols-[3.5rem_1fr]"
           >
             <span className="label pt-3 text-muted">
               {String(i + 1).padStart(2, "0")}
@@ -41,7 +41,6 @@ export function MenuList({ items }: { items: Flavour[] }) {
                 </ul>
               )}
             </div>
-            <span className="label pt-3">${f.price.toFixed(2)}</span>
 
             <Photo
               alt={f.name}
@@ -79,7 +78,7 @@ export function MenuCta() {
       <Link href="/order" className="btn btn-primary">
         Order from the menu <span aria-hidden="true" className="arrow">&rarr;</span>
       </Link>
-      <p className="text-muted">Menu changes with the season. Prices in CAD.</p>
+      <p className="text-muted">Menu changes with the season.</p>
     </div>
   );
 }

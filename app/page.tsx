@@ -67,7 +67,7 @@ export default function Home() {
         </div>
 
         <Photo
-          alt="A tray of freshly baked brown butter chocolate chunk cookies"
+          alt="A tray of freshly baked Classic Buttermelt cookies"
           tone="navy"
           label="hero, this week's bake"
           priority
@@ -76,7 +76,7 @@ export default function Home() {
         />
         <div className="label mt-4 flex justify-between text-muted">
           <span>This week</span>
-          <span>Brown butter chocolate chunk</span>
+          <span>Classic Buttermelt</span>
         </div>
       </section>
 
@@ -121,10 +121,7 @@ export default function Home() {
                 sizes="(min-width: 768px) 58vw, 100vw"
                 className={i === 0 ? "aspect-[4/5]" : "aspect-square"}
               />
-              <div className="mt-5 flex items-baseline justify-between gap-6">
-                <h3 className="display text-3xl md:text-4xl">{f.name}</h3>
-                <span className="label shrink-0">${f.price.toFixed(2)}</span>
-              </div>
+              <h3 className="display mt-5 text-3xl md:text-4xl">{f.name}</h3>
               <p className="mt-2 max-w-md text-muted">{f.description}</p>
             </li>
           ))}

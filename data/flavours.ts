@@ -23,6 +23,7 @@ export const flavours: Flavour[] = [
     tags: ["Signature"],
     price: 4.5,
     tone: "caramel",
+    image: "/images/classic-buttermelt.jpg",
     featured: true,
   },
   {

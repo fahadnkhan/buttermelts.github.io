@@ -46,24 +46,6 @@ export const flavours: Flavour[] = [
     tone: "navy",
     featured: true,
   },
-  {
-    id: "cardamom-snickerdoodle",
-    name: "Cardamom Snickerdoodle",
-    description:
-      "Soft and tangy, rolled in cinnamon sugar with a quiet hit of cardamom.",
-    tags: ["Seasonal"],
-    price: 4.0,
-    tone: "cream",
-  },
-  {
-    id: "lemon-shortbread",
-    name: "Lemon Shortbread",
-    description:
-      "Pure butter shortbread that dissolves on the tongue, brightened with lemon zest.",
-    tags: ["Butter-forward"],
-    price: 3.75,
-    tone: "butter",
-  },
 ];
 
 export const featuredFlavours = flavours.filter((f) => f.featured);

@@ -122,7 +122,7 @@ export default function Home() {
                 className={i === 0 ? "aspect-[4/5]" : "aspect-square"}
               />
               <h3 className="display mt-5 text-3xl md:text-4xl">{f.name}</h3>
-              <p className="mt-2 max-w-md text-muted">{f.description}</p>
+              <p className="mt-2 max-w-md font-display text-xl text-muted">{f.description}</p>
             </li>
           ))}
         </ul>

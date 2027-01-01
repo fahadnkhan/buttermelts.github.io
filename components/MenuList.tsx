@@ -27,7 +27,7 @@ export function MenuList({ items }: { items: Flavour[] }) {
               >
                 {f.name}
               </h2>
-              <p className="mt-3 max-w-md text-muted">{f.description}</p>
+              <p className="mt-3 max-w-md font-display text-xl text-muted">{f.description}</p>
               {f.tags.length > 0 && (
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {f.tags.map((t) => (

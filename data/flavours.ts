@@ -27,11 +27,11 @@ export const flavours: Flavour[] = [
     featured: true,
   },
   {
-    id: "oat-toffee",
-    name: "Salted Oat & Toffee",
+    id: "chocolate-chip-buttermelt",
+    name: "Chocolate Chip Buttermelt",
     description:
-      "Chewy centre, crisp edge, little shards of toffee that catch in the oats.",
-    tags: ["Contains oats"],
+      "Our buttery melt, loaded with chocolate chips.",
+    tags: [],
     price: 4.25,
     tone: "butter",
     featured: true,

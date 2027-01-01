@@ -19,7 +19,7 @@ export default function OrderPage() {
           </h1>
           <p className="mt-8 max-w-sm text-lg text-muted">
             Tell us what you&rsquo;d like and when. We&rsquo;ll confirm
-            availability and your total by email before anything is baked.
+            availability by email before anything is baked.
           </p>
           <dl className="rule mt-12 space-y-5 pt-8 text-[0.95rem]">
             <div>

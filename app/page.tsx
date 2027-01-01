@@ -121,10 +121,7 @@ export default function Home() {
                 sizes="(min-width: 768px) 58vw, 100vw"
                 className={i === 0 ? "aspect-[4/5]" : "aspect-square"}
               />
-              <div className="mt-5 flex items-baseline justify-between gap-6">
-                <h3 className="display text-3xl md:text-4xl">{f.name}</h3>
-                <span className="label shrink-0">${f.price.toFixed(2)}</span>
-              </div>
+              <h3 className="display mt-5 text-3xl md:text-4xl">{f.name}</h3>
               <p className="mt-2 max-w-md text-muted">{f.description}</p>
             </li>
           ))}

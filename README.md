@@ -12,7 +12,7 @@ npm run build
 
 ## Content you need to supply (look for `TODO`)
 
-- `data/flavours.ts`: flavours, descriptions, prices. Add photos to `public/images/` and set each flavour's `image` (e.g. `"/images/oat-toffee.jpg"`).
+- `data/flavours.ts`: flavours and descriptions. Add photos to `public/images/` and set each flavour's `image` (e.g. `"/images/oat-toffee.jpg"`).
 - `lib/site.ts`: contact email, Instagram, notice period.
 - `app/page.tsx`: hero photo `src` (the `<Photo>` slot). `app/story/page.tsx`: real story and photo.
 - Until a `src` is set, `<Photo>` shows a tonal placeholder.

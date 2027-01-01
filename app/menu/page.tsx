@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Lobster } from "next/font/google";
+import { Damion, Lobster } from "next/font/google";
 import { MenuCta, MenuList } from "@/components/MenuList";
 import { flavours } from "@/data/flavours";
 
 // Closest Google font to the lettering in the logo.
 const logoFont = Lobster({ weight: "400", subsets: ["latin"] });
+const taglineFont = Damion({ weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Menu",
   description:
-    "This season's small-batch cookies: brown butter chocolate chunk, salted oat and toffee, and more.",
+    "This season's small-batch cookies: Classic Buttermelt, salted oat and toffee, and more.",
 };
 
 export default function MenuPage() {
@@ -21,7 +22,7 @@ export default function MenuPage() {
       >
         Buttermelts
       </h1>
-      <p className="mt-3 text-xl md:text-2xl">
+      <p className={`${taglineFont.className} mt-4 text-3xl md:text-4xl`}>
         Melt in your mouth butter cookies
       </p>
       <p className="mt-8 max-w-lg text-lg text-muted">

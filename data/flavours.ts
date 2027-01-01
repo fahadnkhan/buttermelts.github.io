@@ -16,10 +16,10 @@ export type Flavour = {
 // TODO: replace these sample flavours, descriptions and prices with the real menu.
 export const flavours: Flavour[] = [
   {
-    id: "brown-butter-chocolate-chunk",
-    name: "Brown Butter Chocolate Chunk",
+    id: "classic-buttermelt",
+    name: "Classic Buttermelt",
     description:
-      "Nutty browned butter, hand-chopped dark chocolate, a crackle of flaky salt on top.",
+      "Buttery cookie that melts in first bite.",
     tags: ["Signature"],
     price: 4.5,
     tone: "caramel",

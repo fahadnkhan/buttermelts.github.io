@@ -67,7 +67,7 @@ export default function Home() {
         </div>
 
         <Photo
-          alt="A tray of freshly baked Classic Buttermelt cookies"
+          alt="A tray of freshly baked Classic Buttermelts cookies"
           tone="navy"
           label="hero, this week's bake"
           priority
@@ -76,7 +76,7 @@ export default function Home() {
         />
         <div className="label mt-4 flex justify-between text-muted">
           <span>This week</span>
-          <span>Classic Buttermelt</span>
+          <span>Classic Buttermelts</span>
         </div>
       </section>
 

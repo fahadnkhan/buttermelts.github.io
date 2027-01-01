@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PrefilledOrderForm } from "@/components/PrefilledOrderForm";
 import { OrderForm } from "@/components/OrderForm";
 import { flavours } from "@/data/flavours";
 import { site } from "@/lib/site";
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function OrderPage() {
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-14 md:px-10 md:pt-24">
+    <section className="mx-auto max-w-7xl px-5 pt-14 pb-32 md:px-10 md:pt-24">
       <div className="grid gap-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="label text-muted">Order</p>
@@ -51,7 +53,9 @@ export default function OrderPage() {
         </div>
 
         <div className="md:col-span-6 md:col-start-7">
-          <OrderForm flavours={flavours} />
+          <Suspense fallback={<OrderForm flavours={flavours} />}>
+            <PrefilledOrderForm flavours={flavours} />
+          </Suspense>
         </div>
       </div>
     </section>

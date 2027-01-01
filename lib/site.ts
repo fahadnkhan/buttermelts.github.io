@@ -6,7 +6,7 @@ export const site = {
   description:
     "Buttermelts bakes small-batch cookies at home with real butter, brown sugar and flaky salt. Made to order, for pickup or local delivery.",
   email: "hello@buttermelts.ca",
-  instagram: { handle: "@buttermelts", url: "https://instagram.com/buttermelts" },
+  instagram: { handle: "@buttermelts.ca", url: "https://instagram.com/buttermelts.ca" },
   // Minimum days between placing an order and the requested date.
   leadDays: 2,
   year: 2026,

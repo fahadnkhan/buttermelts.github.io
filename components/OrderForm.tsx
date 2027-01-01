@@ -81,7 +81,13 @@ function Stepper({ flavour, initialQty }: { flavour: Flavour; initialQty: number
   );
 }
 
-export function OrderForm({ flavours }: { flavours: Flavour[] }) {
+export function OrderForm({
+  flavours,
+  quantities = {},
+}: {
+  flavours: Flavour[];
+  quantities?: Record<string, number>;
+}) {
   const [state, action, pending] = useActionState(submitOrder, initial);
   const [fulfilment, setFulfilment] = useState("pickup");
   const v = state.values ?? {};
@@ -114,7 +120,7 @@ export function OrderForm({ flavours }: { flavours: Flavour[] }) {
             <Stepper
               key={f.id}
               flavour={f}
-              initialQty={Number(v[`qty_${f.id}`]) || 0}
+              initialQty={Number(v[`qty_${f.id}`] ?? quantities[f.id]) || 0}
             />
           ))}
           <li className="rule" aria-hidden="true" />

@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Hanken_Grotesk, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { site } from "@/lib/site";
 
-const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const display = Fraunces({
-  variable: "--font-fraunces",
+const sans = Hanken_Grotesk({ variable: "--font-body", subsets: ["latin"] });
+const display = Playfair_Display({
+  variable: "--font-serif",
   subsets: ["latin"],
-  axes: ["opsz"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {

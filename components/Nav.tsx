@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { site } from "@/lib/site";
 
 const links = [
   { href: "/menu", label: "Menu" },
@@ -26,22 +26,19 @@ export function Nav() {
   }, [open]);
 
   return (
+    <>
+    <p className="bg-butter px-5 py-2 text-center text-sm font-semibold">
+      Baked to order in small batches. Orders close {site.leadDays} days before your date.
+    </p>
     <header className="sticky top-0 z-40 border-b border-line before:absolute before:inset-0 before:-z-10 before:bg-paper/90 before:backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-10">
         <Link
           href="/"
-          className="shrink-0"
+          className="shrink-0 font-display text-2xl font-semibold italic"
           aria-label="Buttermelts, home"
           onClick={() => setOpen(false)}
         >
-          <Image
-            src="/images/logo.png"
-            alt=""
-            width={64}
-            height={64}
-            priority
-            className="size-14 md:size-16"
-          />
+          {site.name}
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
@@ -75,7 +72,7 @@ export function Nav() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="fixed inset-x-0 top-20 bottom-0 flex flex-col bg-paper px-5 pt-10 md:hidden"
+          className="absolute inset-x-0 top-full flex h-dvh flex-col bg-paper px-5 pt-10 md:hidden"
         >
           {[...links, { href: "/order", label: "Order" }].map((l) => (
             <Link
@@ -90,5 +87,6 @@ export function Nav() {
         </nav>
       ) : null}
     </header>
+    </>
   );
 }

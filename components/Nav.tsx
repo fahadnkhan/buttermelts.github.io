@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -34,11 +35,18 @@ export function Nav() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-10">
         <Link
           href="/"
-          className="shrink-0 font-display text-2xl font-semibold italic"
+          className="shrink-0"
           aria-label="Buttermelts, home"
           onClick={() => setOpen(false)}
         >
-          {site.name}
+          <Image
+            src="/images/logo.png"
+            alt=""
+            width={64}
+            height={64}
+            priority
+            className="size-14 md:size-16"
+          />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">

@@ -15,9 +15,9 @@ export type Flavour = {
 export const flavours: Flavour[] = [
   {
     id: "classic-buttermelt",
-    name: "Classic Buttermelt",
+    name: "Classic Buttermelts",
     description:
-      "Buttery cookie that melts in first bite.",
+      "Soft, buttery, and gone in one melt.",
     tags: ["Signature"],
     tone: "caramel",
     image: "/images/classic-buttermelt.jpg",
@@ -25,9 +25,9 @@ export const flavours: Flavour[] = [
   },
   {
     id: "chocolate-chip-buttermelt",
-    name: "Chocolate Chip Buttermelt",
+    name: "Chocolate Chip Buttermelts",
     description:
-      "Our buttery melt, loaded with chocolate chips.",
+      "Our classic melt, packed with chocolate chips.",
     tags: [],
     tone: "butter",
     featured: true,
@@ -36,7 +36,7 @@ export const flavours: Flavour[] = [
     id: "chocolate-dipped-buttermelts",
     name: "Chocolate Dipped Buttermelts",
     description:
-      "Our original Buttermelts dipped in smooth and decadent Belgian chocolate.",
+      "Our classic melt, dipped in Belgian chocolate.",
     tags: ["Rich"],
     tone: "navy",
     featured: true,

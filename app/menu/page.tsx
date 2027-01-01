@@ -10,7 +10,7 @@ const taglineFont = Damion({ weight: "400", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Menu",
   description:
-    "This season's small-batch cookies: Classic Buttermelt, Chocolate Chip Buttermelt, and more.",
+    "This season's small-batch cookies: Classic Buttermelts, Chocolate Chip Buttermelts, and more.",
 };
 
 export default function MenuPage() {

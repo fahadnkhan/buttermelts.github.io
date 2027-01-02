@@ -1,5 +1,5 @@
-/* Buttermelts 3D cookie. Draws a turning, powdered-sugar buttermelt cookie
-   inside every element with the class "buttermelts-cookie". */
+/* Buttermelts 3D cookie. Draws a powdered-sugar buttermelt cookie that visitors
+   can drag around and spin, inside every element with the class "buttermelts-cookie". */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 
 // ---------- small noise helpers (used to shape and colour the cookie) ----------
@@ -79,6 +79,7 @@ function cookieGeometry() {
     }
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.translate(0, -0.23, 0); // turn around the cookie's middle, not its base
   geo.computeBoundingSphere();
   sharedGeo = geo;
   return geo;
@@ -118,14 +119,10 @@ vec3 bmPerturb(vec3 sp, vec3 sn, vec2 dH, float fd){
   return mat;
 }
 
-function shadowTexture() {
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const g = c.getContext('2d');
-  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grd.addColorStop(0, 'rgba(60,40,20,0.42)'); grd.addColorStop(0.5, 'rgba(60,40,20,0.18)'); grd.addColorStop(1, 'rgba(60,40,20,0)');
-  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
+// How big the cookie is, and how far it may travel, as parts of the box.
+const RING = 0.88;          // the circle behind the cookie, as a share of half the box
+const COOKIE_SIZE = 0.36;   // cookie scale: about 40% of the circle's width
+const BASE_TILT = 0.5;      // tipped toward the viewer so the dome shows
 
 function mount(el) {
   if (el.dataset.bmReady) return () => {};
@@ -135,70 +132,113 @@ function mount(el) {
   } catch (err) { return () => {}; } // no 3D support: whatever is inside the box (a photo) stays
   el.dataset.bmReady = '1';
   el.textContent = '';
-  if (!el.style.position) el.style.position = 'relative';
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
   el.setAttribute('role', 'img');
-  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'A Buttermelts cookie dusted in powdered sugar, turning in 3D');
+  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'A Buttermelts cookie dusted in powdered sugar. Drag it to move and spin it.');
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const cv = renderer.domElement;
-  cv.style.cssText = 'display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline:none';
+  cv.style.cssText = 'position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom;outline:none;'
+    + (el.dataset.shadow === 'off' ? '' : 'filter:drop-shadow(0 14px 14px rgba(40,25,10,0.28));');
   el.appendChild(cv);
 
+  // Straight-on camera: one world unit is half the box, so pointer maths stays simple.
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  camera.position.set(0, 1.5, 4.3);
-  camera.lookAt(0, -0.08, 0);
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
+  camera.position.set(0, 0, 10);
+  camera.lookAt(0, 0, 0);
 
   scene.add(new THREE.HemisphereLight(0xfff7ec, 0xcdb89c, 1.5));
-  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 5, 4); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xfff1de, 0.7); fill.position.set(-4, 1.5, 2); scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 1.1); rim.position.set(-2, 2.5, -5); scene.add(rim);
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(2.5, 4, 5); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xfff1de, 0.7); fill.position.set(-4, 0, 3); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.0); rim.position.set(-1, 3, -4); scene.add(rim);
 
-  const spin = new THREE.Group(); scene.add(spin);
-  const tilt = new THREE.Group(); spin.add(tilt);
+  const holder = new THREE.Group(); scene.add(holder);          // where the cookie sits
   const cookie = new THREE.Mesh(cookieGeometry(), cookieMaterial());
-  tilt.add(cookie);
-
-  if (el.dataset.shadow !== 'off') {
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 2.9),
-      new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
-    sh.rotation.x = -Math.PI / 2; sh.position.y = FLOOR - 0.01; scene.add(sh);
-  }
+  cookie.scale.setScalar(COOKIE_SIZE);
+  holder.add(cookie);
+  const radius = 1.05 * COOKIE_SIZE;                             // cookie's size on screen
 
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const autoSpeed = reduce ? 0 : 0.45; // radians per second
-  let vel = autoSpeed, tiltX = 0.12, dragging = false, lastX = 0, lastY = 0, lastT = 0;
-  spin.rotation.y = 0.6;
+  const yawSpeed = reduce ? 0 : 0.45;
+  const pos = new THREE.Vector2(0, 0), vel = new THREE.Vector2(0, 0);
+  const grab = new THREE.Vector2(), last = new THREE.Vector2(), p = new THREE.Vector2();
+  const orient = new THREE.Quaternion(), base = new THREE.Quaternion(), tmpQ = new THREE.Quaternion();
+  const xAxis = new THREE.Vector3(1, 0, 0), yAxis = new THREE.Vector3(0, 1, 0), rollAxis = new THREE.Vector3();
+  let yaw = 0.6, halfW = 1, halfH = 1, dragging = false, lastT = 0, idle = 0, pointerId = null;
+  const setBase = () => base.setFromAxisAngle(xAxis, BASE_TILT).multiply(tmpQ.setFromAxisAngle(yAxis, yaw));
+  setBase(); orient.copy(base);
 
+  const maxTravel = () => Math.max(0, Math.min(halfW, halfH) * RING - radius * 1.02);
+  const toWorld = (ev, out) => {
+    const r = cv.getBoundingClientRect();
+    return out.set(((ev.clientX - r.left) / r.width * 2 - 1) * halfW, (1 - (ev.clientY - r.top) / r.height * 2) * halfH);
+  };
+  const onCookie = (ev) => toWorld(ev, p).distanceTo(pos) < radius * 1.25;
+
+  // Roll the cookie as it moves, like a ball pushed across a table.
+  function roll(dx, dy) {
+    const d = Math.hypot(dx, dy);
+    if (d < 1e-6) return;
+    rollAxis.set(-dy / d, dx / d, 0);
+    orient.premultiply(tmpQ.setFromAxisAngle(rollAxis, d / radius));
+  }
+  // Keep the cookie inside the circle; bounce softly off its edge.
+  function keepInside() {
+    const m = maxTravel(), d = pos.length();
+    if (d > m) {
+      pos.multiplyScalar(m / d);
+      const nx = pos.x / d, ny = pos.y / d, vn = vel.x * nx + vel.y * ny;
+      if (vn > 0) { vel.x -= 1.6 * vn * nx; vel.y -= 1.6 * vn * ny; }
+    }
+  }
+
+  // On a phone, a touch on the cookie moves it; a touch beside it still scrolls the page.
+  cv.addEventListener('touchstart', (ev) => {
+    const t = ev.touches[0];
+    if (t && ev.touches.length === 1 && onCookie(t)) ev.preventDefault();
+  }, { passive: false });
   cv.addEventListener('pointerdown', (ev) => {
-    dragging = true; lastX = ev.clientX; lastY = ev.clientY; lastT = performance.now();
+    if (!onCookie(ev)) return;
+    dragging = true; pointerId = ev.pointerId;
+    toWorld(ev, last); grab.copy(last).sub(pos);
+    vel.set(0, 0); lastT = performance.now(); idle = 0;
     cv.style.cursor = 'grabbing';
     try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
     wake();
   });
   cv.addEventListener('pointermove', (ev) => {
-    if (!dragging) return;
-    const now = performance.now(), dt = Math.max(1, now - lastT) / 1000;
-    const dx = ev.clientX - lastX, dy = ev.clientY - lastY;
-    const k = 5 / Math.max(200, el.clientWidth);
-    spin.rotation.y += dx * k;
-    tiltX = Math.min(0.9, Math.max(-0.5, tiltX + dy * k));
-    vel = (dx * k) / dt;
-    lastX = ev.clientX; lastY = ev.clientY; lastT = now;
+    if (!dragging) { cv.style.cursor = onCookie(ev) ? 'grab' : ''; return; }
+    if (ev.pointerId !== pointerId) return;
+    const now = performance.now(), dt = Math.max(8, now - lastT) / 1000;
+    toWorld(ev, p);
+    const ox = pos.x, oy = pos.y;
+    pos.copy(p).sub(grab);
+    keepInside();
+    const dx = pos.x - ox, dy = pos.y - oy;
+    roll(dx, dy);
+    vel.set(dx / dt, dy / dt).multiplyScalar(0.6).add(vel.clone().multiplyScalar(0.4));
+    lastT = now; last.copy(p);
   });
-  const end = () => { dragging = false; cv.style.cursor = 'grab'; };
+  const end = (ev) => {
+    if (!dragging || (ev && ev.pointerId !== pointerId)) return;
+    dragging = false; pointerId = null; cv.style.cursor = 'grab';
+    if (performance.now() - lastT > 80) vel.set(0, 0); // held still before letting go
+    vel.clampLength(0, 4);
+  };
   cv.addEventListener('pointerup', end);
   cv.addEventListener('pointercancel', end);
 
   function resize() {
     const w = el.clientWidth || 300, h = el.clientHeight || w;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.fov = w < h ? 2 * Math.atan(Math.tan(Math.PI / 12) * h / w) * 180 / Math.PI : 30;
+    halfW = w >= h ? w / h : 1; halfH = w >= h ? 1 : h / w;
+    camera.left = -halfW; camera.right = halfW; camera.top = halfH; camera.bottom = -halfH;
     camera.updateProjectionMatrix();
+    keepInside();
     wake();
   }
   const ro = new ResizeObserver(resize); ro.observe(el);
@@ -207,12 +247,21 @@ function mount(el) {
   function frame(t) {
     if (stopped || !visible || document.hidden) { running = false; return; }
     const dt = prev ? Math.min(0.05, (t - prev) / 1000) : 0; prev = t;
+    yaw += yawSpeed * dt; setBase();
     if (!dragging) {
-      vel += (autoSpeed - vel) * Math.min(1, dt * 1.8);
-      spin.rotation.y += vel * dt;
-      tiltX += (0.12 - tiltX) * Math.min(1, dt * 1.2);
+      // glide after a flick, slowing down, then drift home to the middle
+      const ox = pos.x, oy = pos.y;
+      pos.addScaledVector(vel, dt);
+      keepInside();
+      roll(pos.x - ox, pos.y - oy);
+      vel.multiplyScalar(Math.exp(-2.2 * dt));
+      idle += dt;
+      if (vel.length() < 0.05 && idle > 2.5) pos.multiplyScalar(Math.exp(-1.2 * dt));
+      // ease back to the upright, slowly turning pose
+      orient.slerp(base, Math.min(1, dt * (vel.length() < 0.3 ? 1.5 : 0.3)));
     }
-    tilt.rotation.x = tiltX;
+    holder.position.set(pos.x, pos.y, 0);
+    cookie.quaternion.copy(orient);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }

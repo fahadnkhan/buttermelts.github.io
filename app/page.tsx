@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BoxBuilder } from "@/components/BoxBuilder";
-import { Cookie, HeroCookie, type CookieKind } from "@/components/Cookie";
+import { Cookie, type CookieKind } from "@/components/Cookie";
+import { Cookie3D } from "@/components/Cookie3D";
 import { flavours } from "@/data/flavours";
 import { site } from "@/lib/site";
 
@@ -59,7 +60,7 @@ export default function Home() {
               <a href="#flavours" className="btn btn-outline">See the flavours</a>
             </div>
           </div>
-          <HeroCookie className="mx-auto w-full max-w-md" />
+          <Cookie3D className="mx-auto w-full max-w-md" />
         </div>
       </section>
 

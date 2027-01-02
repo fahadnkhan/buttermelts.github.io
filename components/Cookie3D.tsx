@@ -8,8 +8,9 @@ type CookieWindow = Window & { mountButtermeltsCookie?: MountFn };
 const SCRIPT_SRC = "/cookie3d.js";
 
 /**
- * A turning 3D Buttermelts cookie, dusted in powdered sugar. Visitors can
- * drag it to turn it. The 3D code lives in public/cookie3d.js and loads
+ * A 3D Buttermelts cookie, dusted in powdered sugar. Visitors can drag it
+ * around the yellow circle and spin it. The 3D code lives in public/cookie3d.js
+ * and loads
  * three.js from a CDN, so it adds nothing to the site's own bundle.
  */
 export function Cookie3D({ className }: { className?: string }) {
@@ -53,7 +54,7 @@ export function Cookie3D({ className }: { className?: string }) {
         ref={stage}
         className="absolute inset-0"
         role="img"
-        aria-label="A Buttermelts cookie dusted in powdered sugar, turning in 3D"
+        aria-label="A Buttermelts cookie dusted in powdered sugar. Drag it to move and spin it."
       />
     </div>
   );

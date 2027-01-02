@@ -46,34 +46,3 @@ export function Cookie({ kind, className }: { kind: CookieKind; className?: stri
     </svg>
   );
 }
-
-export function HeroCookie({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 400 420" className={className} aria-hidden="true">
-      <circle cx="200" cy="200" r="200" fill="#f7de8e" />
-      <circle cx="200" cy="181" r="130" fill={edge} />
-      <circle cx="200" cy="176" r="127" fill={dough} />
-      <path d="M120 120c12-18 32-33 58-40" fill="none" stroke="#fbe3ac" strokeWidth="11" strokeLinecap="round" />
-      <g fill="none" stroke="#c4843c" strokeWidth="5" strokeLinecap="round">
-        <path d="M165 120l20 10 12-12M240 92l14 18 20-3M127 148l14-6M240 150l16-7" />
-      </g>
-      <path d="M203 106l10-5 5 10-10 5z" fill="#fff" />
-      <g fill={choc}>
-        <path d="M70 181c30-20 55 8 100-2 25-6 45-18 75 2 25 16 50-22 85-2 2 78-55 128-130 128S72 258 70 181z" />
-        <rect x="129" y="250" width="25" height="90" rx="12" />
-        <rect x="201" y="280" width="31" height="115" rx="8" />
-        <rect x="265" y="250" width="27" height="88" rx="13" />
-        <ellipse cx="210" cy="386" rx="92" ry="16" />
-      </g>
-      <path d="M95 220c7 22 20 38 40 52M219 325v30" fill="none" stroke="#8a5a43" strokeWidth="9" strokeLinecap="round" />
-      <g fill="#fff">
-        <path d="M163 219l11-6 6 11-11 6zM215 241l12 3-3 12-12-3zM269 220l10-9 9 10-10 9zM188 264l11-3 3 11-11 3zM247 271l10 4-4 10-10-4z" />
-      </g>
-      <g fill="#d99b4e">
-        <circle cx="65" cy="294" r="6" />
-        <circle cx="343" cy="285" r="8" />
-        <circle cx="326" cy="310" r="4" />
-      </g>
-    </svg>
-  );
-}
